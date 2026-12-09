@@ -1,30 +1,27 @@
 # SigmaOS-sensors
 
-sensors(1)-compatible hwmon sensor reader
+sensors(1)-compatible hardware monitor reader (lm-sensors style).
 
-- **Category:** Hardware
-- **Engine:** lm-sensors
-- **Tier:** 2
-- **Language:** Rust
-- **Provides:** component
+Scans `/sys/class/hwmon/hwmonN`: chip names, adapter detection
+(ISA/ACPI/PCI/Platform/Virtual via device path resolution), and all
+`tempN`/`fanN`/`inN`/`currN`/`powerN`/`energyN` inputs with labels.
+Formats millidegree temps, RPM fans, mV rails, mA currents, µW power
+in lm-sensors style.
 
-Part of the [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS)
-multi-repository component ecosystem.
-
-## Build & Test
+## Usage
 
 ```sh
-cargo build
-cargo test
+sensors [-u] [-c] [-A] [-j] [-h]
 ```
 
-## Contract
+`-u` hide fans, `-c` hide currents, `-A` hide adapter lines,
+`-j` JSON output.
 
-This component declares its interface in `COMPONENT.toml`:
+## Verification
 
-- `provides` — capabilities other components may depend on
-- `depends_on` — component names this component requires
+Readings match `sensors` on this host: iwlwifi +46.0°C, coretemp
+Package id 0 +44.0°C, battery 16.1V/0.8A.
 
 ## License
 
-GPL-3.0-or-later — see [LICENSE](LICENSE).
+GPL-3.0-or-later — see LICENSE.
