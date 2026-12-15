@@ -25,35 +25,60 @@ fn main() -> ExitCode {
     let mut json = false;
     for a in env::args().skip(1) {
         match a.as_str() {
-            "-h" | "--help" => { print!("{USAGE}"); return ExitCode::SUCCESS; }
-            "-V" | "--version" => { println!("sensors 0.1.0 (SigmaOS)"); return ExitCode::SUCCESS; }
+            "-h" | "--help" => {
+                print!("{USAGE}");
+                return ExitCode::SUCCESS;
+            }
+            "-V" | "--version" => {
+                println!("sensors 0.1.0 (SigmaOS)");
+                return ExitCode::SUCCESS;
+            }
             "-u" | "--no-fan" => no_fan = true,
             "-c" | "--no-current" => no_current = true,
             "-A" | "--no-adapter" => no_adapter = true,
             "-j" | "--json" => json = true,
             "-m" | "--min" => {}
-            _ if a.starts_with('-') => { eprintln!("sensors: invalid option: {a}"); return ExitCode::from(1); }
+            _ if a.starts_with('-') => {
+                eprintln!("sensors: invalid option: {a}");
+                return ExitCode::from(1);
+            }
             _ => {}
         }
     }
     let hwmon = PathBuf::from("/sys/class/hwmon");
     let chips = match scan_all(&hwmon) {
         Ok(c) => c,
-        Err(e) => { eprintln!("sensors: {e}"); return ExitCode::from(1); }
+        Err(e) => {
+            eprintln!("sensors: {e}");
+            return ExitCode::from(1);
+        }
     };
     if json {
         let mut out = String::from("{\"chips\":[");
         let mut first = true;
         for chip in &chips {
-            if !first { out.push(','); }
+            if !first {
+                out.push(',');
+            }
             first = false;
-            out.push_str(&format!("{{\"name\":\"{}\",\"adapter\":\"{}\",\"sensors\":[", chip.name, chip.adapter));
+            out.push_str(&format!(
+                "{{\"name\":\"{}\",\"adapter\":\"{}\",\"sensors\":[",
+                chip.name, chip.adapter
+            ));
             let mut sf = true;
             for r in &chip.readings {
-                if (no_fan && r.kind == "fan") || (no_current && r.kind == "curr") { continue; }
-                if !sf { out.push(','); }
+                if (no_fan && r.kind == "fan") || (no_current && r.kind == "curr") {
+                    continue;
+                }
+                if !sf {
+                    out.push(',');
+                }
                 sf = false;
-                out.push_str(&format!("{{\"label\":\"{}\",\"value\":\"{}\"}}", format_label(r), format_value(r)));
+                out.push_str(&format!(
+                    "{{\"label\":\"{}\",\"value\":\"{}\"}}",
+                    format_label(r),
+                    format_value(r)
+                ));
             }
             out.push_str("]}");
         }
@@ -68,7 +93,9 @@ fn main() -> ExitCode {
             out.push_str(&format!("Adapter: {}\n", chip.adapter));
         }
         for r in &chip.readings {
-            if (no_fan && r.kind == "fan") || (no_current && r.kind == "curr") { continue; }
+            if (no_fan && r.kind == "fan") || (no_current && r.kind == "curr") {
+                continue;
+            }
             out.push_str(&format!("  {}: {}\n", format_label(r), format_value(r)));
         }
         out.push('\n');

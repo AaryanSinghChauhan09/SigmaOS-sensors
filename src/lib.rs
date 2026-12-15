@@ -53,7 +53,10 @@ pub struct Chip {
 }
 
 fn read_trim(path: &Path) -> Option<String> {
-    fs::read_to_string(path).ok().map(|s| s.trim().to_string()).filter(|s| !s.is_empty())
+    fs::read_to_string(path)
+        .ok()
+        .map(|s| s.trim().to_string())
+        .filter(|s| !s.is_empty())
 }
 
 fn read_i64(path: &Path) -> Option<i64> {
@@ -84,10 +87,16 @@ fn detect_adapter(hwmon_dir: &Path) -> String {
 
 /// Scan one hwmon directory.
 pub fn scan_chip(dir: &Path) -> ComponentResult<Chip> {
-    let name = read_trim(&dir.join("name")).unwrap_or_else(|| dir.file_name().unwrap().to_string_lossy().to_string());
+    let name = read_trim(&dir.join("name"))
+        .unwrap_or_else(|| dir.file_name().unwrap().to_string_lossy().to_string());
     let dir_name = dir.file_name().unwrap().to_string_lossy().to_string();
     let adapter = detect_adapter(dir);
-    let mut chip = Chip { name, dir_name, adapter, readings: Vec::new() };
+    let mut chip = Chip {
+        name,
+        dir_name,
+        adapter,
+        readings: Vec::new(),
+    };
 
     // Collect input files: <kind><N>_input
     let mut inputs: BTreeMap<(String, u32), i64> = BTreeMap::new();
@@ -100,7 +109,9 @@ pub fn scan_chip(dir: &Path) -> ComponentResult<Chip> {
             }
             let stem = &fname[..fname.len() - 6];
             // split trailing digits
-            let digits_start = stem.find(|c: char| c.is_ascii_digit()).unwrap_or(stem.len());
+            let digits_start = stem
+                .find(|c: char| c.is_ascii_digit())
+                .unwrap_or(stem.len());
             if digits_start == stem.len() {
                 continue;
             }
@@ -124,7 +135,13 @@ pub fn scan_chip(dir: &Path) -> ComponentResult<Chip> {
             "energy" => "J",
             _ => "",
         };
-        chip.readings.push(Reading { kind, index: idx, label, raw, unit });
+        chip.readings.push(Reading {
+            kind,
+            index: idx,
+            label,
+            raw,
+            unit,
+        });
     }
     Ok(chip)
 }
