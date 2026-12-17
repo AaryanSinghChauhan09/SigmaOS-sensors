@@ -17,3 +17,7 @@ cargo fmt --check
 - Single `main` branch; tests follow AAA pattern.
 - Component manifest: `COMPONENT.toml`. Interconnect: `tools-sigmaos.sh`.
 - NO DEMO & NO STUB — real working code only.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-sensors-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
