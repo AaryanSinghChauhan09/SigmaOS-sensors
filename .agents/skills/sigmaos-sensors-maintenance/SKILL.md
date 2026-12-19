@@ -1,6 +1,6 @@
 ---
 name: sigmaos-sensors-maintenance
-description: Maintain SigmaOS-sensors (system): sensors(1)-compatible hwmon sensor reader
+description: "Maintain SigmaOS-sensors (system): sensors(1)-compatible hwmon sensor reader"
 ---
 
 # SigmaOS-sensors Maintenance & Parity Skill
