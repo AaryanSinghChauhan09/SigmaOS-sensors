@@ -8,7 +8,7 @@ description = "sensors(1)-compatible hwmon sensor reader"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["sensors", "sigmaos-sensors"]
 depends_on = []
 
 [maturity]
