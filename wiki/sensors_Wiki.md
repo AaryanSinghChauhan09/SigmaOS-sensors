@@ -6,7 +6,7 @@ sensors(1)-compatible hwmon sensor reader
 
 SigmaOS-sensors is a SigmaOS component. **Language:** rust · **Tier:** 2 · **Stability:** stable
 
-**Provides:** `component`
+**Provides:** `sensors`, `sigmaos-sensors`
 
 **Depends on:** (none)
 
