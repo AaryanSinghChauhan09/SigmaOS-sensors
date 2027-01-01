@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: sensors(1)-compatible hwmon sensor reader
- sensors(1)-compatible hwmon sensor reader
+ SigmaOS component: sensors(1)-compatible hwmon sensor reader
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
