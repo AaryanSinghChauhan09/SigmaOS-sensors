@@ -1,6 +1,7 @@
 ## SigmaOS-sensors
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-sensors — Development Plan
 - [sensors_Wiki](sensors_Wiki.md) — SigmaOS-sensors Component Wiki
 
 ## Fleet
