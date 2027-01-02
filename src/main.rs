@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 //! sensors — hardware monitor reader.
 
 use sigmaos_sensors::{format_label, format_value, scan_all};
